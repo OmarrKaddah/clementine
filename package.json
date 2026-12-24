@@ -1,0 +1,80 @@
+{
+  "name": "clementine-visa",
+  "version": "0.9.0",
+  "description": "Open-source visa application agent. Runs on your machine, works with open models, fills portals from verified facts.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "clementine": "./bin/clementine.js"
+  },
+  "files": [
+    "bin",
+    "extension",
+    "start.command",
+    "start.bat",
+    "src",
+    "sandbox",
+    "packs",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "setup": "playwright install chromium",
+    "start": "npm run build:web --silent && node bin/clementine.js",
+    "demo": "npm run build:web --silent && node bin/clementine.js --demo",
+    "dev:web": "vite web",
+    "build:web": "vite build web --logLevel warn && node extension/sync.js",
+    "build:site": "tsx site/build.tsx",
+    "sandbox": "tsx sandbox/serve.ts",
+    "mcp": "tsx src/interface/mcp.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "tsx bench/run.ts",
+    "bench:labels": "tsx bench/labels-score.ts",
+    "bench:portals": "tsx bench/fuzz.ts",
+    "bench:photos": "tsx bench/passport-photos.ts",
+    "bench:papers": "tsx bench/paperwork-new.ts",
+    "bench:models": "tsx bench/models.ts",
+    "bench:maze": "tsx bench/maze.ts",
+    "live": "tsx bench/live.ts",
+    "check": "npm run typecheck && npm test",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@napi-rs/canvas": "^1.2.1",
+    "@tesseract.js-data/ara": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "i18n-iso-countries": "^7.14.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
+    "tesseract.js": "^7.0.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmarrKaddah/clementine.git"
+  },
+  "homepage": "https://github.com/OmarrKaddah/clementine"
+}

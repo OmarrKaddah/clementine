@@ -1,0 +1,18 @@
+{
+  "id": "us-b1b2", "name": "US visitor (B1/B2)", "checkedOn": "2026-12-23", "covers": ["USA"],
+  "summary": "Complete the DS-160, pay the fee, then attend an interview at the embassy or consulate.",
+  "fee": { "text": "$185, not refundable. An issuance fee may apply after approval, depending on nationality.", "source": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" },
+  "portals": [{ "country": "USA", "name": "DS-160, Consular Electronic Application Center", "url": "https://ceac.state.gov/genniv/" }],
+  "documents": [
+    { "type": "passport", "level": "required", "why": "Valid for six months beyond your stay, unless your country is exempt." },
+    { "type": "photo", "level": "required", "why": "Uploaded with the DS-160." },
+    { "type": "employment", "level": "advised", "why": "The officer may ask for evidence of ties at home." },
+    { "type": "bank", "level": "advised", "why": "The officer may ask how you will pay for the trip." }
+  ],
+  "facts": ["identity.surname","identity.givenNames","identity.dateOfBirth","identity.placeOfBirth","identity.countryOfBirth","identity.sex","identity.maritalStatus","identity.nationality","passport.type","passport.number","passport.issueDate","passport.expiryDate","passport.issuingCountry","contact.addressLine","contact.city","contact.country","contact.email","contact.phone","work.occupation","trip.purpose","trip.arrival","trip.days","stay.address","stay.city","funding.payer"],
+  "rules": [
+    { "id": "passport-valid-after", "months": 6, "source": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" },
+    { "id": "max-stay", "days": 180 },
+    { "id": "names-match" }
+  ]
+}

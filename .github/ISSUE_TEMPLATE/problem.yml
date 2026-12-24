@@ -1,0 +1,12 @@
+name: Something went wrong
+description: A form that was filled wrongly, a portal that got stuck, or a crash
+body:
+  - type: markdown
+    attributes: { value: "**Never paste passport numbers, names, documents or pictures of your own application.** Issues are public." }
+  - type: input
+    attributes: { label: Which portal, description: "Its address up to the first slash, such as videx.diplo.de" }
+  - type: textarea
+    attributes: { label: What happened, description: What you expected, and what it did instead }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Problem report, description: "In Clementine: Settings, About, Problem report. Read it before you paste it.", render: text }

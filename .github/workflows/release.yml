@@ -1,0 +1,34 @@
+# Push a tag such as v0.9.0. Each system builds its own download with the official Node, then all of them go on one release.
+name: Release
+on: { push: { tags: ['v*'] } }
+permissions: { contents: read }
+jobs:
+  build:
+    strategy: { matrix: { os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: The tag must match the version
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run release
+      - name: Start the download once, on this system
+        shell: bash
+        run: node scripts/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.os }}", path: "release/*.zip*" }
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: cat out/*.sha256 > out/checksums.txt && rm out/*.sha256
+      - run: gh release create "$GITHUB_REF_NAME" out/* --title "Clementine ${GITHUB_REF_NAME#v}" --notes-file <(awk '/^## /{n++} n==1' CHANGELOG.md)
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }

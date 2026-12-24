@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>VIDEX</title><h1>VIDEX</h1><form action="/done"><section><h3>Personendaten des/der Antragstellenden</h3>
+<div><label for="a">* Familienname:</label><input id="a" name="sn" required></div>
+<div><label for="n">* Derzeitige Staatsangehörigkeit:</label><div id="box"><div><select id="n" name="n1" required onchange="if(!window.x){x=1;const d=document.createElement('div');d.innerHTML='<select name=n2><option>---</option><option>Ägypten</option><option>Albanien</option></select>';box.append(d)}"><option>---</option><option>Ägypten</option><option>Albanien</option></select></div></div></div></section><button>Weiter</button></form>
+<script>document.forms[0].addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);document.title=f.get('n1')+'|'+f.get('n2');document.body.innerHTML='<h1>Application submitted</h1>'})</script>

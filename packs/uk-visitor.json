@@ -1,0 +1,19 @@
+{
+  "id": "uk-visitor", "name": "UK Standard Visitor", "checkedOn": "2026-12-23", "covers": ["GBR"],
+  "summary": "Up to 6 months per visit. Apply online, then attend a visa application centre.",
+  "fee": { "text": "£135 for up to 6 months.", "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" },
+  "portals": [{ "country": "GBR", "name": "GOV.UK, apply online", "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" }],
+  "hosts": ["visas-immigration.service.gov.uk"],
+  "documents": [
+    { "type": "passport", "level": "required", "why": "Must be valid for your whole stay." },
+    { "type": "bank", "level": "advised", "why": "Shows you can pay for the trip." },
+    { "type": "employment", "level": "advised", "why": "Employer details are asked for if you work." }
+  ],
+  "facts": ["identity.surname","identity.givenNames","identity.dateOfBirth","identity.placeOfBirth","identity.countryOfBirth","identity.sex","identity.maritalStatus","identity.nationality","passport.number","passport.issueDate","passport.expiryDate","passport.issuedBy","contact.addressLine","contact.city","contact.country","contact.email","contact.phone","work.occupation","trip.purpose","trip.arrival","trip.departure","stay.name","stay.address","funding.payer","funding.tripBudget","history.refused","history.convicted"],
+  "rules": [
+    { "id": "passport-valid-after", "months": 0, "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" },
+    { "id": "apply-window", "minDays": 21, "maxMonths": 3, "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" },
+    { "id": "max-stay", "days": 180, "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" },
+    { "id": "names-match" }
+  ]
+}

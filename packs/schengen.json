@@ -1,0 +1,29 @@
+{
+  "id": "schengen", "name": "Schengen short stay", "checkedOn": "2026-12-23",
+  "covers": ["AUT","BEL","BGR","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LIE","LTU","LUX","MLT","NLD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","CHE"],
+  "summary": "Up to 90 days in any 180. Apply to the country where you spend the most nights, or the one you enter first if nights are equal.",
+  "fee": { "text": "€90 for adults, €45 for children aged 6 to 12. The visa centre may charge its own fee on top.", "source": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" },
+  "portals": [
+    { "country": "DEU", "name": "Germany, VIDEX form", "url": "https://videx.diplo.de/videx/visum-erfassung/en/videx-kurzfristiger-aufenthalt" },
+    { "country": "FRA", "name": "France-Visas", "url": "https://france-visas.gouv.fr/en/web/france-visas" }
+  ],
+  "documents": [
+    { "type": "passport", "level": "required", "why": "Data page, flat and glare-free." },
+    { "type": "photo", "level": "required", "why": "Recent, to ICAO standard." },
+    { "type": "insurance", "level": "required", "why": "Emergency care, hospital and repatriation for the whole stay." },
+    { "type": "bank", "level": "required", "why": "Shows you can pay for the trip." },
+    { "type": "hotel", "level": "required", "why": "Shows where you will stay. An invitation letter can take its place." },
+    { "type": "flight", "level": "advised", "why": "A reservation shows your dates. Wait for the visa before paying for flights." },
+    { "type": "employment", "level": "advised", "why": "Evidence that you will return home after the trip." }
+  ],
+  "facts": ["applicant.self","identity.surname","identity.givenNames","identity.dateOfBirth","identity.placeOfBirth","identity.countryOfBirth","identity.sex","identity.maritalStatus","identity.nationality","passport.type","passport.number","passport.issueDate","passport.expiryDate","passport.issuingCountry","passport.issuedBy","contact.street","contact.houseNumber","contact.city","contact.postalCode","contact.country","contact.email","contact.phone","work.occupation","work.employer","trip.purpose","trip.destination","trip.firstEntry","trip.entries","trip.arrival","trip.departure","stay.name","stay.address","funding.payer","funding.means","history.fingerprints"],
+  "rules": [
+    { "id": "passport-valid-after", "months": 3, "source": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" },
+    { "id": "passport-issued-within", "years": 10, "source": "https://www.mfa.gov.lv/en/documents-required-apply-visa" },
+    { "id": "apply-window", "minDays": 15, "maxMonths": 6, "source": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" },
+    { "id": "max-stay", "days": 90, "source": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" },
+    { "id": "insurance-minimum", "amount": 30000, "currency": "EUR", "source": "https://eur-lex.europa.eu/eli/reg/2009/810/oj" },
+    { "id": "insurance-covers-trip", "source": "https://www.mfa.gov.lv/en/documents-required-apply-visa" },
+    { "id": "stay-covers-trip" }, { "id": "names-match" }, { "id": "photo-size", "minWidth": 413, "minHeight": 531 }
+  ]
+}

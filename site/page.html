@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clementine</title><meta name="claude:search" content="Website for Clementine, a free open-source agent that fills visa applications on your own computer. Has downloads for Windows, Mac and Linux with first steps, a screen recording, what it does, how it did on real visa portals, privacy and questions. Drawn as a journey, from a road past a volcano to a camp in the mountains."><meta name="description" content="A free, open-source agent that fills visa applications on your own computer."><link rel="icon" href="icon.svg"><meta property="og:title" content="Clementine"><meta property="og:description" content="Go see the world. I’ll do the forms."><meta property="og:image" content="card.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Hanken Grotesk Variable";src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque Variable";src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--desk:#e4eef0;--page:#fff;--ink:#16282d;--soft:#46595f;--line:#bccfd3;--sea:#0f5f6d;--peel:#f07d1a;--on-peel:#2a1300;--pith:#fff1dc;--leaf:#4f8a3a;--display:"Bricolage Grotesque Variable","Hanken Grotesk Variable",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.6 "Hanken Grotesk Variable",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding:0 28px}h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}h2{font:700 38px/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance}h3{font:650 21px/1.25 var(--display)}
+/*scenery*/
+.top{position:relative}.brand{position:absolute;z-index:3;top:22px;left:28px;display:flex;gap:10px;align-items:center;font:750 25px/1 var(--display);letter-spacing:-.02em;color:#0a3038}
+.links{position:absolute;z-index:3;top:24px;right:28px;display:flex;gap:6px 26px}.links a{color:#0a3038;font-weight:600;font-size:17px;text-decoration:none;padding:4px 0}.links a:hover{text-decoration:underline}
+.top .scene{height:max(470px,40cqw)}.top .scene .title{bottom:max(118px,10cqw)!important}.top .scene h1{font-family:var(--display);font-weight:750;margin:0;font-size:clamp(46px,8.6cqw,150px);line-height:.92}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:center;padding-top:36px;padding-bottom:44px}.lead{font-size:21px;line-height:1.5;max-width:60ch}
+a{color:var(--sea)}.go{display:grid;gap:8px;justify-items:start}.get{display:inline-block;background:var(--peel);color:var(--on-peel);text-decoration:none;font-weight:650;padding:13px 24px;border-radius:8px}.get:hover{background:#ff9135}.go small,.os small{font-size:16px;color:var(--soft)}:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.show video,.real video{display:block;width:100%;height:auto;background:#fff;border:10px solid #fffdf7;border-bottom:0;border-radius:4px 4px 0 0}.show p,.real figcaption{background:#fffdf7;color:#46595f;font-size:16px;padding:10px 18px 14px;border-radius:0 0 4px 4px;max-width:none}
+section{padding:76px 0 0;display:grid;gap:20px}section>p{max-width:66ch}
+.stamps{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:30px 36px}.stamps li{display:grid;grid-template-columns:82px 1fr;gap:18px;align-items:start}.stamps b{display:block;font:650 21px/1.25 var(--display);margin-bottom:4px}.stamps li:nth-child(even) .stamp{transform:rotate(1.500deg)}
+.os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fffdf7;border-radius:10px}.os>div{padding:24px 26px 28px;display:grid;gap:12px;align-content:start;justify-items:start}.os>div+div{border-left:2px dashed var(--line)}.os ol{padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.45}.os .alt{font-size:16px}
+.real{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}.real figure{margin:0}.real dl{display:grid;gap:16px}.real dt{font:650 20px/1.25 var(--display)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:26px 48px}.two p{max-width:60ch}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font:650 20px/1.35 var(--display)}details p{padding:8px 0 4px;max-width:66ch}.qa{display:block}.qa h2{margin-bottom:22px}
+.end{margin-top:84px;position:relative}.end .scene{height:max(420px,34cqw)}.end .scene h2{font-size:clamp(40px,7cqw,120px);line-height:.92;letter-spacing:-.045em}.end .scene .title{bottom:max(84px,7.4cqw)}
+.why{padding-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:start}.why p{max-width:62ch}
+footer{padding:44px 0 56px;color:var(--soft);font-size:16px;display:grid;gap:8px}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+@media(max-width:860px){.os,.real{grid-template-columns:minmax(0,1fr)}.os>div+div{border-left:0;border-top:2px dashed var(--line)}}
+@media(max-width:700px){.intro{grid-template-columns:1fr}.top .scene{height:440px}.top .scene .title{bottom:158px!important}.scene .title{right:20px}.scene .title p{display:none}.why{grid-template-columns:1fr}.show{padding:0 10px}.links a:not(:first-child){display:none}h2{font-size:32px}}
+</style></head><body>
+<div class="top"><div class="brand"><!--face--> Clementine</div><nav class="links" aria-label="Page"><a href="#download">Download</a><a href="#real">Real portals</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a><a href="{{repo}}">GitHub</a></nav><!--road--></div>
+<div class="w intro"><p class="lead">Clementine fills visa applications on your own computer. It reads your documents, checks them against the rules, books a stay you can cancel for free, and fills the portal while you watch. It is free and open source, and it comes with a free AI model that runs on your computer too.</p><div class="go"><a class="get" id="main" href="#download">Download Clementine</a><small id="also">Windows, Mac and Linux</small></div></div>
+<div class="w show"><video src="demo.mp4" poster="poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Clementine filling a practice application, from documents to signature"></video><p>The real app, on its practice portal. Mara, Utopia and Norvania are made up.</p></div>
+<div class="w">
+<section><h2>What it does</h2><ul class="stamps">
+<li><!--stamp passport--><div><b>Reads your documents</b>Drop in everything at once. Tilted, dark or blurred passport photos are fine. A number counts as proved only when its check digit fits and the page prints the same.</div></li>
+<li><!--stamp insurance--><div><b>Finds problems first</b>Passport too short, insurance that ends early, a name spelled two ways. You hear about it before the consulate does.</div></li>
+<li><!--stamp employment--><div><b>Fills the portal</b>It types a whole page at once and reads every answer back. Each one shows where it came from.</div></li>
+<li><!--stamp document--><div><b>Translates from Arabic</b>Line by line, beside the original. If a number or a month changed on the way, that line is flagged.</div></li>
+<li><!--stamp insurance--><div><b>Argues with your file</b>A second reading, like a strict officer. It has to quote the words it doubts, or the point is thrown away.</div></li>
+<li><!--stamp hotel--><div><b>Books a stay you can cancel</b>It finds what your file still lacks, refuses rates that cannot be refunded, and reminds you before free cancellation ends.</div></li>
+<li><!--stamp itinerary--><div><b>Writes the papers</b>A cover letter, an itinerary and a document index, only from what is in your file.</div></li>
+<li><!--stamp bank--><div><b>Runs hands-free</b>One round of questions at the start. Then it books, fills and watches for an appointment inside your limits.</div></li>
+<li><!--stamp photo--><div><b>Works in your own Chrome</b>Some portals only trust a browser they know. Clementine can do the whole application there, in a tab of its own.</div></li>
+<li><!--stamp flight--><div><b>Watches for appointments</b>It tells you when a date opens. If you allow it, it books the first one that fits your days and hours.</div></li>
+</ul></section>
+<section id="download"><h2>Download</h2><p>Version {{version}}, an early one. Nothing else to install. It opens in your browser and keeps running until you close it.</p>
+<div class="os">
+<div><h3>Windows</h3><a class="get" data-os="win" href="{{latest}}Clementine-Windows.zip">Download for Windows</a><ol><li>Right-click the zip and choose Extract all.</li><li>Open the Clementine folder and double-click Clementine.</li><li>If Windows says it protected your PC, press More info, then Run anyway.</li></ol></div>
+<div><h3>Mac</h3><a class="get" data-os="mac" href="{{latest}}Clementine-Mac-Apple.zip">Download for Mac</a><span class="alt">For M1 and later. <a href="{{latest}}Clementine-Mac-Intel.zip">Older Intel Mac</a></span><ol><li>Double-click the zip, then open the Clementine folder.</li><li>Double-click Clementine.command.</li><li>If your Mac refuses, open System Settings, then Privacy &amp; Security, and press Open Anyway.</li></ol></div>
+<div><h3>Linux</h3><a class="get" data-os="linux" href="{{latest}}Clementine-Linux-x64.zip">Download for Linux</a><ol><li>Unzip it anywhere.</li><li>Run clementine.sh.</li></ol></div>
+</div>
+<p>The warnings appear because the project does not pay for a signing certificate. Every download is built in public on GitHub, with <a href="{{latest}}checksums.txt">checksums</a> so you can compare. The first screen offers the free model (2.7 GB, best with 8 GB of memory or more), or you can use your own API key.</p></section>
+<section id="real"><h2>On real portals</h2><p>We run it on live government and visa centre sites with a made-up traveller, and stop before anything is sent. {{realnote}}</p>
+<div class="real"><figure><video src="videx.mp4" poster="videx.jpg" controls muted playsinline preload="none" aria-label="Screen recording of Clementine filling Germany's VIDEX form"></video><figcaption>Germany’s VIDEX form, slowed down a little. The last section needs a passport number, which was left out on purpose.</figcaption></figure>
+<dl>{{real}}</dl></div>
+<p>It has not yet taken a real person’s application from start to finish. If yours is the first, please <a href="{{repo}}/issues/new/choose">tell us how it went</a>, without personal details.</p></section>
+<section><h2>What stays yours</h2><div class="two"><p>Signing in, paying, and any check that you are a person. Clementine stops and waits. It does not get round a site that refuses it, and it never ticks a legal declaration for you.</p><p>The last word. It shows you every answer before it sends, unless you set limits and let it. Click the page at any moment and it lets go.</p></div></section>
+<section id="privacy"><h2>Privacy</h2><div class="two">
+<p>There is no account and no server of ours. Your file is encrypted in a folder on your computer, and you can lock it with a passphrase. We cannot see it, and we do not count who uses it.</p>
+<p>Your details leave your computer when Clementine types them into the portal or hotel page you chose. With the free model, everything it reads stays with you. With a hosted model, that company receives the text of your documents and your questions.</p>
+<p>Once a day it asks GitHub whether there is a new version. You can turn that off. If you switch on phone messages, they pass through the service you pick.</p>
+<p>Back up to one locked file, sign out of every portal, or delete everything, in Settings.</p></div></section>
+<section class="qa" id="questions"><h2>Questions</h2>
+<details><summary>Is it allowed?</summary><p>You are filling in your own application, on your own computer. Some portals restrict automated tools in their terms and may block an account, so read the terms of the one you use. Clementine does not hide what it is, checks for appointments at most every five minutes, and stops when a site refuses it.</p></details>
+<details><summary>Will I get the visa?</summary><p>Nobody can promise that. It checks your papers against the published rules and tells you what looks wrong. The decision is the consulate’s. This is not legal advice.</p></details>
+<details><summary>Which visas does it know?</summary><p>Schengen short stay, UK Standard Visitor and US B1/B2 have their own rules. You can point it at another portal, and adding a country’s rules is <a href="{{repo}}/blob/main/docs/packs.md">one small file</a>.</p></details>
+<details><summary>Why does it want to work in my Chrome?</summary><p>Several portals use a service that turns away browsers it has not seen before. In your own Chrome you are a normal visitor. Clementine opens a tab there and touches no other tab. If the site asks whether you are a person, you answer.</p></details>
+<details><summary>Can I use another model?</summary><p>Yes. Ollama, LM Studio, llama.cpp, vLLM, OpenRouter, Groq, OpenAI, Anthropic, or any server that speaks the same language as OpenAI’s. Without a model it still fills the forms it knows.</p></details>
+<details><summary>How do I remove it?</summary><p>In Settings, press Delete everything. Then delete the folder you unzipped, and the add-on in Chrome if you added it.</p></details>
+</section>
+</div>
+<div class="end"><!--peaks--><div class="w why"><!--fruit--><p>In <i>The Secret Life of Walter Mitty</i>, a man who has never been anywhere crosses the world to find one missing photograph. His mother's clementine cake goes with him, and it gets him past the people guarding the road when nothing else would. This does the same job at a visa desk.</p></div></div>
+<div class="w"><footer><nav aria-label="Project"><a href="{{repo}}">GitHub</a><a href="{{repo}}/blob/main/CHANGELOG.md">What changed</a><a href="{{repo}}/issues/new/choose">Report a problem</a><a href="{{repo}}/security">Security</a></nav><p>Made by Omar Kaddah. {{licence}} licence. All artwork is original. Not legal advice, and not affiliated with any government, visa centre or film.</p></footer></div>
+<script>
+{ const a = navigator.userAgent, os = /Windows/.test(a) ? 'win' : /Mac OS X/.test(a) && !/iPhone|iPad/.test(a) && navigator.maxTouchPoints < 2 ? 'mac' : /Linux/.test(a) && !/Android/.test(a) ? 'linux' : '', b = os && document.querySelector(`[data-os=${os}]`), m = document.getElementById('main'), t = document.getElementById('also')
+  if (b) { m.href = b.href; m.textContent = b.textContent; t.innerHTML = '<a href="#download">First steps, and other systems</a>' } else if (/iPhone|iPad|Android/.test(a)) t.textContent = 'It runs on a Windows, Mac or Linux computer' }
+</script></body></html>

@@ -1,0 +1,21 @@
+{
+  "id": "norvania", "name": "Norvania visitor visa (practice)", "checkedOn": "2026-12-23", "covers": ["NVA"], "practice": true,
+  "summary": "A made-up country with a real-feeling portal that runs on your machine. Nothing leaves your computer.",
+  "fee": { "text": "No fee. Norvania does not exist.", "source": "" },
+  "portals": [{ "country": "NVA", "name": "Norvania practice portal", "url": "sandbox:/" }],
+  "appointments": "sandbox:/appointments",
+  "documents": [
+    { "type": "passport", "level": "required", "why": "Data page, flat and glare-free." },
+    { "type": "photo", "level": "required", "why": "Recent portrait on a plain background." },
+    { "type": "insurance", "level": "required", "why": "At least €30,000 of medical cover for the whole stay." },
+    { "type": "bank", "level": "required", "why": "Shows you can pay for the trip." },
+    { "type": "hotel", "level": "required", "why": "Shows where you will stay." },
+    { "type": "flight", "level": "advised", "why": "Shows your dates." },
+    { "type": "employment", "level": "advised", "why": "Evidence that you will return home." }
+  ],
+  "facts": ["identity.surname","identity.givenNames","identity.dateOfBirth","identity.placeOfBirth","identity.countryOfBirth","identity.sex","identity.maritalStatus","identity.nationality","passport.number","passport.issueDate","passport.expiryDate","passport.issuedBy","contact.addressLine","contact.city","contact.postalCode","contact.country","contact.email","contact.phone","work.occupation","work.employer","trip.purpose","trip.entries","trip.arrival","trip.departure","stay.name","stay.address","stay.city","funding.payer","history.refused"],
+  "rules": [
+    { "id": "passport-valid-after", "months": 3 }, { "id": "passport-issued-within", "years": 10 }, { "id": "apply-window", "minDays": 15, "maxMonths": 6 }, { "id": "max-stay", "days": 90 },
+    { "id": "insurance-minimum", "amount": 30000, "currency": "EUR" }, { "id": "insurance-covers-trip" }, { "id": "stay-covers-trip" }, { "id": "names-match" }, { "id": "photo-size", "minWidth": 413, "minHeight": 531 }
+  ]
+}

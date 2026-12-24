@@ -1,0 +1,7 @@
+{ "note": "This is how far it got on 24 December 2026, with the free model, in its own browser.",
+  "portals": [
+    { "name": "Germany, VIDEX", "result": "Filled 47 fields. The form marked five of its six sections complete." },
+    { "name": "United Kingdom, GOV.UK", "result": "Started the application and stopped to ask which visa centre suits the traveller." },
+    { "name": "Sweden, VFS Global in Egypt", "result": "Reached the sign-in link. VFS then said the session was invalid. In a normal Chrome the same page opens, and signing in is yours." },
+    { "name": "France, United States and TLScontact", "result": "Stopped at a check that you are a person. We have not tried these three in a normal Chrome yet." }
+  ] }
