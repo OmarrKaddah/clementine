@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { doubt, isArabic, westernDigits } from '../src/application/translate.ts'
 import { makeService } from './helpers.ts'
+
+const ARABIC_FONT = readFileSync(fileURLToPath(new URL('./fixtures/NotoNaskhArabic-Regular.ttf', import.meta.url))).toString('base64')
 
 const LETTER = ['بنك الميناء', 'شهادة بنكية', 'التاريخ: ١٢ يناير ٢٠٢٧', 'نشهد نحن بنك الميناء بأن السيدة مارا إليز ليندن عميلة لدينا', 'رصيد الحساب: ٨٥٬٤٠٠ جنيه مصري', 'رقم الشهادة: ٤٤١٧']
 const ENGLISH = ['Harbour Bank', 'Bank certificate', 'Date: 12 January 2027', 'We, Harbour Bank, certify that Ms Mara Elise Linden is our customer', 'Account balance: 85,400 Egyptian pounds', 'Certificate number: 4417']
@@ -21,8 +25,10 @@ let srv: Server, url = '', reply: (u: any) => unknown = () => ({})
 let pdf: Buffer, png: Buffer
 beforeAll(async () => {
   srv = createServer((q, r) => { let b = ''; q.on('data', (d) => (b += d)); q.on('end', () => { r.setHeader('content-type', 'application/json'); r.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply(JSON.parse(JSON.parse(b).messages[1].content))) } }] })) }) }); await new Promise<void>((r) => srv.listen(0, r)); url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}/v1`
-  const b = await chromium.launch({ executablePath: process.env.CLEMENTINE_CHROMIUM }), p = await b.newPage({ viewport: { width: 1000, height: 700 } }); await p.setContent(`<body dir=rtl lang=ar style="font:30px/1.9 'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;padding:50px;background:#fff">${LETTER.map((l) => `<p style="margin:0">${l}</p>`).join('')}</body>`)
-  pdf = Buffer.from(await p.pdf({ format: 'A4' })); png = Buffer.from(await p.screenshot()); await b.close()
+  const b = await chromium.launch({ executablePath: process.env.CLEMENTINE_CHROMIUM }), p = await b.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 })
+  await p.setContent(`<style>@font-face{font-family:DocArabic;src:url(data:font/ttf;base64,${ARABIC_FONT})}body{margin:0}</style><body dir=rtl lang=ar style="font:32px/1.9 DocArabic,sans-serif;padding:60px;background:#fff">${LETTER.map((l) => `<p style="margin:0;white-space:nowrap">${l}</p>`).join('')}</body>`)
+  await p.evaluate(() => document.fonts.ready)
+  pdf = Buffer.from(await p.pdf({ width: '14in', height: '9in', printBackground: true })); png = Buffer.from(await p.screenshot()); await b.close()
 }, 30_000)
 afterAll(() => srv.close())
 const ready = () => { const s = makeService(); s.setSettings({ model: { preset: 'custom', baseUrl: url, model: 'scripted' }, crossCheck: false }); const c = s.create('schengen'); s.setFacts(c.id, { 'identity.surname': 'Linden', 'identity.givenNames': 'Mara Elise', 'trip.arrival': '2027-02-23', 'trip.departure': '2027-03-04' }); return { s, id: c.id } }

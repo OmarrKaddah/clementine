@@ -42,12 +42,16 @@ If you try it on a real portal, open an issue and say what happened. Never paste
 
 Download it, unzip it, double-click it. Nothing else to install.
 
+The zip files are attached to each [GitHub release](https://github.com/OmarrKaddah/clementine/releases). After a version tag such as `v0.9.0` is published, they are also at these addresses:
+
 | | |
 |---|---|
 | Windows | [Clementine-Windows.zip](https://github.com/OmarrKaddah/clementine/releases/latest/download/Clementine-Windows.zip), then **Clementine** |
 | Mac, M1 and later | [Clementine-Mac-Apple.zip](https://github.com/OmarrKaddah/clementine/releases/latest/download/Clementine-Mac-Apple.zip), then **Clementine.command** |
 | Mac, Intel | [Clementine-Mac-Intel.zip](https://github.com/OmarrKaddah/clementine/releases/latest/download/Clementine-Mac-Intel.zip), then **Clementine.command** |
 | Linux | [Clementine-Linux-x64.zip](https://github.com/OmarrKaddah/clementine/releases/latest/download/Clementine-Linux-x64.zip), then `clementine.sh` |
+
+Until the first release is published, those four download addresses return "Not Found". Use the source instructions below, or publish a `v*` tag so the Release workflow can attach the zips.
 
 Windows and Mac warn about it, because the project does not pay for signing certificates. On Windows press **More info**, then **Run anyway**. On a Mac, open System Settings, Privacy & Security, and press **Open Anyway**.
 

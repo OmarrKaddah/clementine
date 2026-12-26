@@ -1,7 +1,13 @@
-import { createCanvas } from '@napi-rs/canvas'
+import { GlobalFonts, createCanvas } from '@napi-rs/canvas'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
 import { addDays, addMonths } from '../src/domain/dates.ts'
 import { formatMrz } from '../src/domain/mrz.ts'
+
+const fonts = join(dirname(fileURLToPath(import.meta.url)), 'fonts')
+GlobalFonts.registerFromPath(join(fonts, 'DejaVuSans.ttf'), 'Demo Sans')
+GlobalFonts.registerFromPath(join(fonts, 'DejaVuSansMono.ttf'), 'Demo Mono')
 
 /** A made-up traveller from Utopia, the placeholder state ICAO uses for specimen passports. */
 export function persona(today = new Date().toISOString().slice(0, 10)) {
@@ -27,13 +33,13 @@ export async function demoDocuments(today?: string) {
   const p = persona(today), full = 'Mara Elise Linden'
   const c = createCanvas(1250, 880), g = c.getContext('2d')
   g.fillStyle = '#f4f6f3'; g.fillRect(0, 0, 1250, 880); g.fillStyle = '#1d1d1b'
-  g.font = 'bold 30px sans-serif'; g.fillText('UTOPIA   PASSPORT', 60, 70); g.fillStyle = '#b3261e'; g.fillText('SPECIMEN', 980, 70); g.fillStyle = '#c9d2cc'; g.fillRect(60, 120, 330, 420)
+  g.font = 'bold 30px "Demo Sans"'; g.fillText('UTOPIA   PASSPORT', 60, 70); g.fillStyle = '#b3261e'; g.fillText('SPECIMEN', 980, 70); g.fillStyle = '#c9d2cc'; g.fillRect(60, 120, 330, 420)
   g.fillStyle = '#8b9a91'; g.beginPath(); g.arc(225, 280, 75, 0, 7); g.fill(); g.beginPath(); g.ellipse(225, 500, 130, 110, 0, Math.PI, 0); g.fill()
   const rows: [string, string, number, number][] = [['Surname', p.surname, 440, 140], ['Given names', p.givenNames, 440, 220], ['Nationality', 'UTOPIAN', 440, 300], ['Date of birth', long(p.dateOfBirth).toUpperCase(), 440, 380], ['Place of birth', p.placeOfBirth, 840, 380], ['Date of issue', long(p.issue).toUpperCase(), 440, 460], ['Date of expiry', long(p.expiry).toUpperCase(), 840, 460], ['Authority', p.authority, 440, 540], ['Passport No.', p.number, 840, 140]]
-  for (const [k, v, x, y] of rows) { g.fillStyle = '#4c5a52'; g.font = '19px sans-serif'; g.fillText(k + ':', x, y); g.fillStyle = '#1d1d1b'; g.font = 'bold 26px sans-serif'; g.fillText(v, x + (k.length > 12 ? 150 : 135), y) }
-  g.font = 'bold 40px "DejaVu Sans Mono", monospace'
+  for (const [k, v, x, y] of rows) { g.fillStyle = '#4c5a52'; g.font = '19px "Demo Sans"'; g.fillText(k + ':', x, y); g.fillStyle = '#1d1d1b'; g.font = 'bold 26px "Demo Sans"'; g.fillText(v, x + (k.length > 12 ? 150 : 135), y) }
+  g.font = 'bold 40px "Demo Mono"'
   const mrz = formatMrz({ country: 'UTO', nationality: 'UTO', surname: p.surname, givenNames: p.givenNames, number: p.number, dateOfBirth: p.dateOfBirth, sex: 'female', expiryDate: p.expiry })
-  const w = g.measureText(mrz[0]).width, k = 1130 / w; g.font = `bold ${Math.floor(40 * k)}px "DejaVu Sans Mono", monospace`
+  const w = g.measureText(mrz[0]).width, k = 1130 / w; g.font = `bold ${Math.floor(40 * k)}px "Demo Mono"`
   g.fillStyle = '#111'; g.fillText(mrz[0], 60, 770); g.fillText(mrz[1], 60, 830)
   const ph = createCanvas(620, 797), q = ph.getContext('2d'); q.fillStyle = '#e8ecef'; q.fillRect(0, 0, 620, 797); q.fillStyle = '#93a19b'; q.beginPath(); q.ellipse(310, 320, 130, 165, 0, 0, 7); q.fill(); q.beginPath(); q.ellipse(310, 800, 250, 240, 0, Math.PI, 0); q.fill()
   const pdf = 'application/pdf'
