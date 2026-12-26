@@ -2,7 +2,7 @@
 
 Every package keeps its own licence file in `app/node_modules`.
 
-The download also carries Node.js (MIT, with the notices at https://github.com/nodejs/node/blob/main/LICENSE) and npm (Artistic-2.0). The page font files are Hanken Grotesk and Bricolage Grotesque (SIL Open Font Licence 1.1). The free models are not part of the download: Clementine fetches them if you ask it to. They are Qwen 3.5 by the Qwen team (Apache-2.0), in the GGUF files made by Unsloth, and they run on node-llama-cpp and llama.cpp (both MIT).
+The download also carries Node.js (MIT, with the notices at https://github.com/nodejs/node/blob/main/LICENSE) and npm (Artistic-2.0). The page font files are Hanken Grotesk and Bricolage Grotesque (SIL Open Font Licence 1.1). The practice passport is drawn with DejaVu Sans (Bitstream Vera / public-domain DejaVu changes). The Arabic reading test draws with Noto Naskh Arabic (SIL Open Font Licence 1.1). The free models are not part of the download: Clementine fetches them if you ask it to. They are Qwen 3.5 by the Qwen team (Apache-2.0), in the GGUF files made by Unsloth, and they run on node-llama-cpp and llama.cpp (both MIT).
 
 | Package | Version | Licence |
 |---|---|---|

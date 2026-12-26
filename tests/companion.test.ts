@@ -1,6 +1,7 @@
 import { cpSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
+import { fileURLToPath } from 'node:url'
 import { chromium, type BrowserContext, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { FACTS, fuzzPortal } from '../bench/fuzz-portal.ts'
@@ -10,7 +11,7 @@ import { makeService, tmp } from './helpers.ts'
 const live = createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end(q.url === '/login' ? '<form><label>Email <input></label><label>Password <input type=password></label></form>' : readFileSync(new URL('./fixtures/live/india.html', import.meta.url))) })
 const s = makeService(), dir = tmp(); let ctx: BrowserContext, web: Awaited<ReturnType<typeof serve>>, ext = '', caseId = '', at = ''
 beforeAll(async () => {
-  cpSync(new URL('../extension', import.meta.url).pathname, `${dir}/ext`, { recursive: true }); cpSync(new URL('../src/infrastructure/inpage.js', import.meta.url).pathname, `${dir}/ext/inpage.js`)
+  cpSync(fileURLToPath(new URL('../extension', import.meta.url)), `${dir}/ext`, { recursive: true }); cpSync(fileURLToPath(new URL('../src/infrastructure/inpage.js', import.meta.url)), `${dir}/ext/inpage.js`)
   await new Promise<void>((r) => live.listen(0, '127.0.0.1', r)); at = `http://127.0.0.1:${(live.address() as AddressInfo).port}`
   web = await serve({ service: s, port: 0, webDir: dir }); caseId = s.create('schengen', 'Amara', 'https://example.org').id; s.setFacts(caseId, FACTS)
   ctx = await chromium.launchPersistentContext(`${dir}/profile`, { ...(process.env.CLEMENTINE_CHROMIUM ? { executablePath: process.env.CLEMENTINE_CHROMIUM } : { channel: 'chromium' }), headless: true, args: [`--disable-extensions-except=${dir}/ext`, `--load-extension=${dir}/ext`] })
